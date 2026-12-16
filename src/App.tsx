@@ -74,6 +74,17 @@ function Arrow({ dark = false }: { dark?: boolean }) {
   )
 }
 
+/** Two-line mark: longer top bar, shorter bottom bar. Opens into an X. */
+function MenuIcon({ open, ink = false }: { open: boolean; ink?: boolean }) {
+  const bar = ink ? "bg-ink" : "bg-white"
+  return (
+    <span className="burger" aria-hidden="true">
+      <span className={`burger__bar burger__bar--long ${bar} ${open ? "burger__bar--open-long" : ""}`} />
+      <span className={`burger__bar burger__bar--short ${bar} ${open ? "burger__bar--open-short" : ""}`} />
+    </span>
+  )
+}
+
 function Tag({ children }: { children: ReactNode }) {
   return (
     <span className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.08em] text-ink uppercase">
@@ -121,7 +132,7 @@ function Shell({
   return (
     <div className="bg-paper text-ink">
       <header className={`fixed inset-x-0 top-0 z-50 transition duration-300 ${scrolled || !lightHeader ? "bg-ink/90 backdrop-blur-md" : "bg-transparent"}`}>
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-[5vw] py-4">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-[5vw] py-3.5 sm:gap-4 sm:py-4">
           <Logo light onNavigate={() => navigate({ name: "home" })} />
           <nav aria-label="Primary" className="hidden items-center gap-8 text-[13px] font-medium text-white/90 lg:flex">
             {nav.map((item) => (
@@ -136,29 +147,38 @@ function Shell({
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <Pill onClick={() => navigate({ name: "start" })} className="hidden border border-white/70 bg-transparent text-white hover:bg-white hover:text-ink sm:inline-flex">
+            <Pill onClick={() => navigate({ name: "start" })} className="hidden border border-white/70 bg-transparent text-white hover:bg-white hover:text-ink lg:inline-flex">
               Start A Project
             </Pill>
-            <button type="button" aria-expanded={menu} aria-controls="mobile-nav" onClick={() => setMenu((open) => !open)} className="rounded-full border border-white/40 px-4 py-2 text-sm font-medium text-white lg:hidden">
-              {menu ? "Close" : "Menu"}
+            <button
+              type="button"
+              aria-label={menu ? "Close menu" : "Open menu"}
+              aria-expanded={menu}
+              aria-controls="mobile-nav"
+              onClick={() => setMenu((open) => !open)}
+              className="grid h-11 w-11 place-items-center rounded-full lg:hidden"
+            >
+              <MenuIcon open={menu} />
             </button>
           </div>
         </div>
       </header>
 
       <div className={`fixed inset-0 z-40 bg-ink/45 transition lg:hidden ${menu ? "opacity-100" : "pointer-events-none opacity-0"}`} onClick={() => setMenu(false)} aria-hidden={!menu} />
-      <aside id="mobile-nav" className={`fixed inset-y-0 right-0 z-50 flex w-[min(20rem,88vw)] flex-col bg-paper p-6 shadow-[-16px_0_40px_rgba(0,0,0,.12)] transition-transform duration-300 ease-out lg:hidden ${menu ? "translate-x-0" : "translate-x-full"}`}>
-        <div className="mb-8 flex items-center justify-between">
+      <aside id="mobile-nav" className={`fixed inset-y-0 right-0 z-50 flex w-[min(20rem,88vw)] flex-col bg-paper px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[-16px_0_40px_rgba(0,0,0,.12)] transition-transform duration-300 ease-out lg:hidden ${menu ? "translate-x-0" : "translate-x-full"}`}>
+        <div className="mb-8 flex items-center justify-between gap-3">
           <Logo onNavigate={() => navigate({ name: "home" })} />
-          <button type="button" onClick={() => setMenu(false)} className="rounded-full border border-line px-3 py-2 text-sm">Close</button>
+          <button type="button" aria-label="Close menu" onClick={() => setMenu(false)} className="grid h-11 w-11 place-items-center rounded-full">
+            <MenuIcon open ink />
+          </button>
         </div>
-        <nav className="flex flex-col gap-1 text-base font-medium">
-          <button type="button" onClick={() => navigate({ name: "home" })} className="border-b border-line py-3 text-left">Homepage</button>
+        <nav className="flex flex-1 flex-col gap-1 text-base font-medium">
+          <button type="button" onClick={() => navigate({ name: "home" })} className="border-b border-line py-3.5 text-left">Homepage</button>
           {nav.map((item) => (
-            <button key={item.page} type="button" onClick={() => navigate({ name: item.page })} className="border-b border-line py-3 text-left">{item.label}</button>
+            <button key={item.page} type="button" onClick={() => navigate({ name: item.page })} className="border-b border-line py-3.5 text-left">{item.label}</button>
           ))}
         </nav>
-        <Pill onClick={() => navigate({ name: "start" })} className="mt-8 justify-center bg-ink text-white">
+        <Pill onClick={() => navigate({ name: "start" })} className="mt-auto justify-center bg-ink text-white">
           Start A Project <Arrow />
         </Pill>
       </aside>
