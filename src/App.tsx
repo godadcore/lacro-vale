@@ -37,7 +37,7 @@ function useReveal(dep: unknown) {
 function Logo({ light = false, onNavigate }: { light?: boolean; onNavigate?: () => void }) {
   return (
     <button type="button" onClick={onNavigate} className={`logo-lockup text-left ${light ? "text-white" : "text-ink"}`} aria-label="Lacro Vale home">
-      <img src={light ? "/brand/mark-light.svg?v=7" : "/brand/mark.svg?v=7"} alt="" className="logo-lockup__mark" />
+      <img src={light ? "/brand/mark-light.png?v=8" : "/brand/mark.png?v=8"} alt="" className="logo-lockup__mark" />
       <span className="logo-lockup__text">
         <span className="logo-lockup__name">Lacro Vale</span>
         <span className={`logo-lockup__meta ${light ? "text-white" : "text-mute"}`}>Interior Architecture</span>
