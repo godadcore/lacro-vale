@@ -146,10 +146,12 @@ function Shell({
               </button>
             ))}
           </nav>
-          <div className="flex items-center gap-2">
-            <Pill onClick={() => navigate({ name: "start" })} className="hidden border border-white/70 bg-transparent text-white hover:bg-white hover:text-ink lg:inline-flex">
-              Start A Project
-            </Pill>
+          <div className="flex shrink-0 items-center gap-2">
+            <div className="hidden lg:block">
+              <Pill onClick={() => navigate({ name: "start" })} className="border border-white/70 bg-transparent text-white hover:bg-white hover:text-ink">
+                Start A Project
+              </Pill>
+            </div>
             <button
               type="button"
               aria-label={menu ? "Close menu" : "Open menu"}

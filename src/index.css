@@ -80,7 +80,7 @@
 
 .burger__bar--short {
   top: calc(100% - 1.5px);
-  width: 62%;
+  width: 48%;
 }
 
 .burger__bar--open-long {
