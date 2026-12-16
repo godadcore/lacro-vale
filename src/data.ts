@@ -219,6 +219,7 @@ export function navActive(route: Route, page: NavPage) {
   return false
 }
 
+/** White/transparent header only over dark hero imagery. Light pages keep the solid dark bar. */
 export function lightHeaderFor(route: Route) {
-  return route.name === "home" || route.name === "studio" || route.name === "portfolio" || route.name === "project" || route.name === "journal" || route.name === "article"
+  return route.name === "home" || route.name === "studio" || route.name === "project" || route.name === "journal"
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react"
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react"
 import {
   faqs,
   imgs,
@@ -37,7 +37,7 @@ function useReveal(dep: unknown) {
 function Logo({ light = false, onNavigate }: { light?: boolean; onNavigate?: () => void }) {
   return (
     <button type="button" onClick={onNavigate} className={`logo-lockup text-left ${light ? "text-white" : "text-ink"}`} aria-label="Lacro Vale home">
-      <img src={light ? "/brand/mark-light.svg?v=5" : "/brand/mark.svg?v=5"} alt="" className="logo-lockup__mark" />
+      <img src={light ? "/brand/mark-light.svg?v=6" : "/brand/mark.svg?v=6"} alt="" className="logo-lockup__mark" />
       <span className="logo-lockup__text">
         <span className="logo-lockup__name">Lacro Vale</span>
         <span className={`logo-lockup__meta ${light ? "text-white" : "text-mute"}`}>Interior Architecture</span>
@@ -168,14 +168,14 @@ function Shell({
       </div>
 
       <footer className="bg-ink text-white">
-        <div className="mx-auto max-w-[1440px] px-[5vw] pt-20 pb-10">
-          <h2 className="reveal max-w-2xl font-serif text-[clamp(2rem,4.5vw,3.6rem)] leading-[1.12]">
+        <div className="mx-auto max-w-[1440px] px-[5vw] pt-14 pb-10 md:pt-16">
+          <h2 className="max-w-2xl font-serif text-[clamp(2rem,4.5vw,3.6rem)] leading-[1.12]">
             Ready to begin a new <span className="italic">room story</span> in Nigeria?
           </h2>
-          <p className="reveal reveal-delay-1 mt-5 max-w-lg text-sm leading-relaxed text-white/65">
+          <p className="mt-5 max-w-lg text-sm leading-relaxed text-white/65">
             Services lead into Start a Project. Contact holds Process & FAQ and the Inquiry Form.
           </p>
-          <div className="reveal reveal-delay-2 mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-3">
             <Pill onClick={() => navigate({ name: "start" })} className="bg-white text-ink hover:bg-mist">
               Start A Project <Arrow dark />
             </Pill>
@@ -184,7 +184,7 @@ function Shell({
             </Pill>
           </div>
 
-          <div className="mt-16 grid gap-10 border-t border-white/15 pt-10 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-12 grid gap-10 border-t border-white/15 pt-10 sm:grid-cols-2 lg:grid-cols-5">
             <div>
               <p className="text-xs tracking-[0.14em] text-white/45 uppercase">Studio</p>
               <ul className="mt-4 space-y-2 text-sm text-white/80">
@@ -499,6 +499,147 @@ function ServicesPage({ route, go }: { route: Extract<Route, { name: "services" 
   )
 }
 
+const projectTypes = [
+  "Full home interiors",
+  "Apartment / penthouse",
+  "Single room suite",
+  "Renovation / restyle",
+  "Consultation only",
+] as const
+
+function CustomSelect({
+  name,
+  label,
+  options,
+  placeholder = "Select one",
+  required = false,
+}: {
+  name: string
+  label: string
+  options: readonly string[]
+  placeholder?: string
+  required?: boolean
+}) {
+  const [open, setOpen] = useState(false)
+  const [value, setValue] = useState("")
+  const [active, setActive] = useState(0)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const listId = `${name}-listbox`
+
+  useEffect(() => {
+    if (!open) return
+    const onPointer = (event: MouseEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
+    }
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false)
+    }
+    document.addEventListener("mousedown", onPointer)
+    document.addEventListener("keydown", onKey)
+    return () => {
+      document.removeEventListener("mousedown", onPointer)
+      document.removeEventListener("keydown", onKey)
+    }
+  }, [open])
+
+  const selectOption = (option: string) => {
+    setValue(option)
+    setOpen(false)
+  }
+
+  const onTriggerKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
+      event.preventDefault()
+      setOpen(true)
+      setActive(Math.max(0, options.indexOf(value as (typeof options)[number])))
+    }
+  }
+
+  const onListKeyDown = (event: KeyboardEvent<HTMLUListElement>) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault()
+      setActive((index) => (index + 1) % options.length)
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault()
+      setActive((index) => (index - 1 + options.length) % options.length)
+    } else if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault()
+      selectOption(options[active])
+    } else if (event.key === "Escape") {
+      event.preventDefault()
+      setOpen(false)
+    } else if (event.key === "Home") {
+      event.preventDefault()
+      setActive(0)
+    } else if (event.key === "End") {
+      event.preventDefault()
+      setActive(options.length - 1)
+    }
+  }
+
+  return (
+    <div ref={rootRef} className="relative grid gap-2 text-sm">
+      <span className="font-medium" id={`${name}-label`}>{label}</span>
+      <input
+        name={name}
+        value={value}
+        required={required}
+        tabIndex={-1}
+        aria-hidden="true"
+        onChange={() => undefined}
+        className="pointer-events-none absolute h-px w-px opacity-0"
+      />
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={listId}
+        aria-labelledby={`${name}-label`}
+        onClick={() => setOpen((prev) => !prev)}
+        onKeyDown={onTriggerKeyDown}
+        className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-full border bg-mist px-4 text-left outline-none transition ${open ? "border-ink" : "border-line hover:border-ink/40"}`}
+      >
+        <span className={value ? "text-ink" : "text-mute"}>{value || placeholder}</span>
+        <svg viewBox="0 0 16 16" className={`h-4 w-4 shrink-0 text-mute transition duration-300 ${open ? "rotate-180" : ""}`} fill="none" aria-hidden="true">
+          <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      {open && (
+        <ul
+          id={listId}
+          role="listbox"
+          tabIndex={-1}
+          aria-labelledby={`${name}-label`}
+          onKeyDown={onListKeyDown}
+          className="absolute top-[calc(100%-0.15rem)] right-0 left-0 z-30 max-h-64 overflow-auto rounded-3xl border border-line bg-paper p-2 shadow-[0_18px_50px_rgba(20,20,20,0.12)] outline-none"
+        >
+          {options.map((option, index) => {
+            const selected = value === option
+            const highlighted = active === index
+            return (
+              <li key={option} role="option" aria-selected={selected}>
+                <button
+                  type="button"
+                  onMouseEnter={() => setActive(index)}
+                  onClick={() => selectOption(option)}
+                  className={`flex w-full items-center justify-between rounded-full px-4 py-3 text-left text-sm transition ${highlighted || selected ? "bg-mist text-ink" : "text-mute hover:bg-mist hover:text-ink"}`}
+                >
+                  <span>{option}</span>
+                  {selected && (
+                    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" aria-hidden="true">
+                      <path d="M3.5 8.5l3 3 6-7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  )}
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </div>
+  )
+}
+
 function InquiryForm({ onSubmitted }: { onSubmitted: () => void }) {
   return (
     <form
@@ -528,17 +669,7 @@ function InquiryForm({ onSubmitted }: { onSubmitted: () => void }) {
           <input required name="location" className="min-h-12 rounded-full border border-line bg-mist px-4 outline-none focus:border-ink" placeholder="Lagos Island, Lekki, Ikoyi…" />
         </label>
       </div>
-      <label className="grid gap-2 text-sm">
-        <span className="font-medium">Project type</span>
-        <select required name="type" className="min-h-12 rounded-full border border-line bg-mist px-4 outline-none focus:border-ink" defaultValue="">
-          <option value="" disabled>Select one</option>
-          <option>Full home interiors</option>
-          <option>Apartment / penthouse</option>
-          <option>Single room suite</option>
-          <option>Renovation / restyle</option>
-          <option>Consultation only</option>
-        </select>
-      </label>
+      <CustomSelect name="type" label="Project type" options={projectTypes} required />
       <label className="grid gap-2 text-sm">
         <span className="font-medium">Tell us about the home</span>
         <textarea required name="brief" rows={5} className="rounded-3xl border border-line bg-mist px-4 py-3 outline-none focus:border-ink" placeholder="Size, rooms, what you want the home to feel like…" />
