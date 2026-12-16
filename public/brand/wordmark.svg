@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 72" role="img" aria-label="Lacro Vale Interior Architecture">
+  <rect width="64" height="64" y="4" rx="16" fill="#141414"/>
+  <path d="M32 16 L52 36 L32 56 L12 36 Z" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linejoin="miter" transform="translate(0 4)"/>
+  <path d="M32 26 L42 36 L32 46 L22 36 Z" fill="#FFFFFF" transform="translate(0 4)"/>
+  <text x="84" y="38" fill="#141414" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-style="italic" letter-spacing="-0.8">Lacro Vale</text>
+  <text x="86" y="56" fill="#8a8a8a" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="600" letter-spacing="3.2">INTERIOR ARCHITECTURE</text>
+</svg>
