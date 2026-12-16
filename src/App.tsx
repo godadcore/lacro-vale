@@ -41,7 +41,7 @@ function Logo({ light = false, onNavigate }: { light?: boolean; onNavigate?: () 
       aria-label="Lacro Vale home"
     >
       <img
-        src={light ? "/brand/mark-light.svg?v=3" : "/brand/mark.svg?v=3"}
+        src={light ? "/brand/mark-light.svg?v=4" : "/brand/mark.svg?v=4"}
         alt=""
         className="logo-lockup__mark"
       />
@@ -144,7 +144,7 @@ function Shell({
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <Pill onClick={() => go("process")} className="hidden border border-white/70 bg-transparent text-white hover:bg-white hover:text-ink sm:inline-flex">
+            <Pill onClick={() => go("start")} className="hidden border border-white/70 bg-transparent text-white hover:bg-white hover:text-ink sm:inline-flex">
               Start A Project
             </Pill>
             <button
@@ -181,7 +181,7 @@ function Shell({
             </button>
           ))}
         </nav>
-        <Pill onClick={() => go("process")} className="mt-8 justify-center bg-ink text-white">
+        <Pill onClick={() => go("start")} className="mt-8 justify-center bg-ink text-white">
           Start A Project <Arrow />
         </Pill>
       </aside>
@@ -226,9 +226,10 @@ function Shell({
             <div>
               <p className="text-xs tracking-[0.14em] text-white/45 uppercase">Information</p>
               <ul className="mt-4 space-y-2 text-sm text-white/80">
-                {["Design Process", "Services", "Consultation", "Project Inquiry"].map((item) => (
-                  <li key={item}><button type="button" onClick={() => go("process")} className="hover:text-white">{item}</button></li>
-                ))}
+                <li><button type="button" onClick={() => go("process")} className="hover:text-white">Design Process</button></li>
+                <li><button type="button" onClick={() => go("studio")} className="hover:text-white">Services</button></li>
+                <li><button type="button" onClick={() => go("start")} className="hover:text-white">Consultation</button></li>
+                <li><button type="button" onClick={() => go("start")} className="hover:text-white">Project Inquiry</button></li>
               </ul>
             </div>
             <div>
@@ -264,7 +265,7 @@ function Home({ setPage }: { setPage: (page: Page) => void }) {
             We design layered, quietly luxurious interiors for Nigerian homes, with a measured balance of proportion, materiality, light, and daily comfort.
           </p>
           <div className="mt-6 anim-fade-up delay-2">
-            <Pill onClick={() => setPage("process")} className="bg-white text-ink hover:bg-mist">
+            <Pill onClick={() => setPage("start")} className="bg-white text-ink hover:bg-mist">
               Reserve a consultation <Arrow dark />
             </Pill>
           </div>
@@ -346,7 +347,7 @@ function Home({ setPage }: { setPage: (page: Page) => void }) {
           <p className="reveal reveal-delay-2 mt-5 max-w-md text-sm leading-relaxed text-mute md:text-[15px]">
             From first sketches to final styling, every commission is shaped around architectural honesty and the rituals that make a house feel lived in.
           </p>
-          <Pill onClick={() => setPage("process")} className="reveal reveal-delay-3 mt-8 bg-ink text-white hover:bg-black">
+          <Pill onClick={() => setPage("start")} className="reveal reveal-delay-3 mt-8 bg-ink text-white hover:bg-black">
             Start a Consultation <Arrow />
           </Pill>
           <div className="mt-10 grid gap-3 sm:grid-cols-2">
@@ -433,7 +434,7 @@ function Home({ setPage }: { setPage: (page: Page) => void }) {
           <p className="reveal reveal-delay-2 mt-5 max-w-md text-sm leading-relaxed text-mute">
             We study how you live before shaping how your home feels. Spaces that feel calm, personal, and enduring across Nigerian light and climate.
           </p>
-          <Pill onClick={() => setPage("process")} className="mt-8 bg-ink text-white hover:bg-black">
+          <Pill onClick={() => setPage("start")} className="mt-8 bg-ink text-white hover:bg-black">
             Initiate a Project <Arrow />
           </Pill>
         </div>
@@ -524,7 +525,7 @@ function ResidencesPage({ setPage }: { setPage: (page: Page) => void }) {
                 </div>
               ))}
             </div>
-            <Pill onClick={() => setPage("process")} className="mt-8 bg-white text-ink hover:bg-mist">
+            <Pill onClick={() => setPage("start")} className="mt-8 bg-white text-ink hover:bg-mist">
               Start a Project <Arrow dark />
             </Pill>
           </div>
@@ -551,17 +552,17 @@ function ResidencesPage({ setPage }: { setPage: (page: Page) => void }) {
   )
 }
 
-function ProcessPage() {
+function ProcessPage({ setPage }: { setPage: (page: Page) => void }) {
   const [faqOpen, setFaqOpen] = useState(0)
   return (
     <main>
       <section className="mx-auto max-w-[1440px] px-[5vw] pt-28 pb-16 md:pt-32 md:pb-20">
-        <div className="anim-fade-up"><Tag>Client Inquiries</Tag></div>
+        <div className="anim-fade-up"><Tag>Methodology</Tag></div>
         <h1 className="anim-fade-up delay-1 mt-6 max-w-2xl font-serif text-[clamp(2.4rem,5vw,4rem)] leading-[1.1]">
           Process & Clarity
         </h1>
         <p className="anim-fade-up delay-2 mt-5 max-w-xl text-sm leading-relaxed text-mute md:text-[15px]">
-          Understanding our methodology and what to expect when commissioning a bespoke interior in Nigeria. Absolute transparency at every phase.
+          How a Lacro Vale commission moves from first conversation to handover. Absolute transparency at every phase.
         </p>
       </section>
 
@@ -577,7 +578,7 @@ function ProcessPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[900px] px-[5vw] pb-24">
+      <section className="mx-auto max-w-[900px] px-[5vw] pb-12">
         <div className="divide-y divide-line border-y border-line">
           {faqs.map((item, index) => {
             const open = faqOpen === index
@@ -594,6 +595,116 @@ function ProcessPage() {
               </div>
             )
           })}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1440px] px-[5vw] pb-24">
+        <div className="reveal rounded-[1.5rem] bg-mist px-6 py-10 md:px-10 md:py-12">
+          <h2 className="font-serif text-[clamp(1.8rem,3vw,2.6rem)] leading-tight">Ready to begin?</h2>
+          <p className="mt-3 max-w-lg text-sm leading-relaxed text-mute">
+            Process explains how we work. Start a Project opens a private inquiry so we can discuss place, timeline, and scope.
+          </p>
+          <Pill onClick={() => setPage("start")} className="mt-7 bg-ink text-white hover:bg-black">
+            Start A Project <Arrow />
+          </Pill>
+        </div>
+      </section>
+    </main>
+  )
+}
+
+function StartPage() {
+  const [sent, setSent] = useState(false)
+
+  return (
+    <main>
+      <section className="mx-auto grid max-w-[1440px] gap-12 px-[5vw] pt-28 pb-20 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:pt-32 lg:pb-28">
+        <div>
+          <div className="anim-fade-up"><Tag>Project Inquiry</Tag></div>
+          <h1 className="anim-fade-up delay-1 mt-6 font-serif text-[clamp(2.4rem,5vw,4rem)] leading-[1.08]">
+            Start a <span className="italic">project</span>
+          </h1>
+          <p className="anim-fade-up delay-2 mt-5 max-w-md text-sm leading-relaxed text-mute md:text-[15px]">
+            Share a little about your home, location in Nigeria, and timeline. We reply with next steps for a private consultation.
+          </p>
+          <ul className="anim-fade-up delay-3 mt-8 space-y-3 text-sm text-mute">
+            <li className="flex gap-3"><span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />Island, Lekki, Ikoyi, and select mainland commissions</li>
+            <li className="flex gap-3"><span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />Full interiors, spatial planning, and material curation</li>
+            <li className="flex gap-3"><span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />Typical reply within 2–3 business days</li>
+          </ul>
+          <img src={imgs.cta} alt="" className="mt-10 hidden aspect-[4/3] w-full rounded-2xl object-cover lg:block" />
+        </div>
+
+        <div className="anim-fade-up delay-2 rounded-[1.5rem] border border-line bg-paper p-6 shadow-[0_20px_60px_rgba(20,20,20,0.06)] md:p-8">
+          {sent ? (
+            <div className="py-10 text-center">
+              <p className="font-serif text-3xl">Thank you</p>
+              <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-mute">
+                Your inquiry is noted. A Lacro Vale studio lead will follow up at the email you shared.
+              </p>
+              <Pill onClick={() => setSent(false)} className="mt-8 border border-line bg-mist text-ink">
+                Send another inquiry
+              </Pill>
+            </div>
+          ) : (
+            <form
+              className="grid gap-4"
+              onSubmit={(event) => {
+                event.preventDefault()
+                setSent(true)
+              }}
+            >
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="grid gap-2 text-sm">
+                  <span className="font-medium">Full name</span>
+                  <input required name="name" className="min-h-12 rounded-full border border-line bg-mist px-4 outline-none focus:border-ink" placeholder="Adaeze Okonkwo" />
+                </label>
+                <label className="grid gap-2 text-sm">
+                  <span className="font-medium">Email</span>
+                  <input required type="email" name="email" className="min-h-12 rounded-full border border-line bg-mist px-4 outline-none focus:border-ink" placeholder="you@email.com" />
+                </label>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="grid gap-2 text-sm">
+                  <span className="font-medium">Phone / WhatsApp</span>
+                  <input name="phone" className="min-h-12 rounded-full border border-line bg-mist px-4 outline-none focus:border-ink" placeholder="+234…" />
+                </label>
+                <label className="grid gap-2 text-sm">
+                  <span className="font-medium">Location</span>
+                  <input required name="location" className="min-h-12 rounded-full border border-line bg-mist px-4 outline-none focus:border-ink" placeholder="Lagos Island, Lekki, Ikoyi…" />
+                </label>
+              </div>
+              <label className="grid gap-2 text-sm">
+                <span className="font-medium">Project type</span>
+                <select required name="type" className="min-h-12 rounded-full border border-line bg-mist px-4 outline-none focus:border-ink" defaultValue="">
+                  <option value="" disabled>Select one</option>
+                  <option>Full home interiors</option>
+                  <option>Apartment / penthouse</option>
+                  <option>Single room suite</option>
+                  <option>Renovation / restyle</option>
+                  <option>Consultation only</option>
+                </select>
+              </label>
+              <label className="grid gap-2 text-sm">
+                <span className="font-medium">Timeline</span>
+                <select name="timeline" className="min-h-12 rounded-full border border-line bg-mist px-4 outline-none focus:border-ink" defaultValue="Flexible">
+                  <option>ASAP</option>
+                  <option>1–3 months</option>
+                  <option>3–6 months</option>
+                  <option>6–12 months</option>
+                  <option>Flexible</option>
+                </select>
+              </label>
+              <label className="grid gap-2 text-sm">
+                <span className="font-medium">Tell us about the home</span>
+                <textarea required name="brief" rows={5} className="rounded-3xl border border-line bg-mist px-4 py-3 outline-none focus:border-ink" placeholder="Size, rooms, what you want the home to feel like…" />
+              </label>
+              <Pill className="mt-2 justify-center bg-ink text-white hover:bg-black">
+                Submit inquiry <Arrow />
+              </Pill>
+              <p className="text-center text-xs text-mute">This preview collects your details locally. No payment is taken on this site.</p>
+            </form>
+          )}
         </div>
       </section>
     </main>
@@ -641,8 +752,9 @@ export default function App() {
       {page === "home" && <Home setPage={setPage} />}
       {page === "studio" && <StudioPage />}
       {page === "residences" && <ResidencesPage setPage={setPage} />}
-      {page === "process" && <ProcessPage />}
+      {page === "process" && <ProcessPage setPage={setPage} />}
       {page === "journal" && <JournalPage />}
+      {page === "start" && <StartPage />}
     </Shell>
   )
 }

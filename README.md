@@ -66,8 +66,8 @@ Designed as a portfolio-grade case study that can later ship live on Vercel and 
 
 | Area | Delivery |
 |------|----------|
-| Pages | Home, Studio, Residences, Process, Journal |
-| Brand | Mark + light mark + wordmark + favicon |
+| Pages | Home, Studio, Residences, Process, Journal, **Start a Project** (inquiry form) |
+| Brand | LV monogram mark + light mark + wordmark + favicon |
 | Imagery | Generated Nigeria-fit interiors under `public/images/` |
 | Motion | Smooth scroll, intersection reveals, drawer transitions |
 | Responsive | Desktop / tablet / mobile with text Menu / Close drawer |

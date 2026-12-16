@@ -1,4 +1,4 @@
-export type Page = "home" | "studio" | "residences" | "process" | "journal"
+export type Page = "home" | "studio" | "residences" | "process" | "journal" | "start"
 
 export const nav: { label: string; page: Page }[] = [
   { label: "Studio", page: "studio" },
