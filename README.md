@@ -66,7 +66,12 @@ Designed as a portfolio-grade case study that can later ship live on Vercel and 
 
 | Area | Delivery |
 |------|----------|
-| Pages | Home, Studio, Residences, Process, Journal, **Start a Project** (inquiry form) |
+| Sitemap | Homepage → Studio / Portfolio / Services / Journal / Contact |
+| Studio | Methodology, The Team |
+| Portfolio | Project Listing → Project Details |
+| Services | Interior Direction → Material Curation → Spatial Planning → Final Styling → Start a project → Project Inquiry Submitted |
+| Journal | All Articles → Article Details |
+| Contact | Process & FAQ, Inquiry Form |
 | Brand | LV monogram mark + light mark + wordmark + favicon |
 | Imagery | Generated Nigeria-fit interiors under `public/images/` |
 | Motion | Smooth scroll, intersection reveals, drawer transitions |

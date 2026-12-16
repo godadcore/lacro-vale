@@ -1,10 +1,23 @@
-export type Page = "home" | "studio" | "residences" | "process" | "journal" | "start"
+export type NavPage = "studio" | "portfolio" | "services" | "journal" | "contact"
 
-export const nav: { label: string; page: Page }[] = [
+export type Route =
+  | { name: "home" }
+  | { name: "studio"; section?: "methodology" | "team" }
+  | { name: "portfolio" }
+  | { name: "project"; id: string }
+  | { name: "services"; service?: string }
+  | { name: "start" }
+  | { name: "submitted" }
+  | { name: "journal" }
+  | { name: "article"; id: string }
+  | { name: "contact"; tab?: "process" | "inquiry" }
+
+export const nav: { label: string; page: NavPage }[] = [
   { label: "Studio", page: "studio" },
-  { label: "Residences", page: "residences" },
-  { label: "Process", page: "process" },
+  { label: "Portfolio", page: "portfolio" },
+  { label: "Services", page: "services" },
   { label: "Journal", page: "journal" },
+  { label: "Contact", page: "contact" },
 ]
 
 export const imgs = {
@@ -39,42 +52,72 @@ export const stats = [
 ]
 
 export const services = [
-  { title: "Interior Direction", body: "Concepts, palettes, and room stories shaped around Nigerian living." },
-  { title: "Material Curation", body: "Surfaces, textiles, and finishes chosen for climate, touch, and longevity." },
-  { title: "Spatial Planning", body: "Layouts shaped around flow, proportion, light, and daily utility." },
-  { title: "Final Styling", body: "Furniture, art, objects, and layered details that settle a home." },
+  {
+    id: "interior-direction",
+    title: "Interior Direction",
+    body: "Concepts, palettes, and room stories shaped around Nigerian living.",
+    detail: "We begin with how the household moves through the day, then set a clear visual direction: mood, palette, proportion, and the story each room should hold.",
+  },
+  {
+    id: "material-curation",
+    title: "Material Curation",
+    body: "Surfaces, textiles, and finishes chosen for climate, touch, and longevity.",
+    detail: "Every finish is selected for Lagos light, humidity, and wear. Stone, timber, linen, metal, and clay are balanced for tactility and lasting performance.",
+  },
+  {
+    id: "spatial-planning",
+    title: "Spatial Planning",
+    body: "Layouts shaped around flow, proportion, light, and daily utility.",
+    detail: "Plans are tuned for circulation, privacy, and natural light so rooms feel calm in use, not only in photographs.",
+  },
+  {
+    id: "final-styling",
+    title: "Final Styling",
+    body: "Furniture, art, objects, and layered details that settle a home.",
+    detail: "The last layer: furniture, art, lighting, and objects that make the architecture feel lived in. From here, clients move into Start a Project.",
+  },
 ]
 
 export const journal = [
   {
+    id: "open-plans-island",
     tag: "ARCHITECTURE",
     date: "Nov 14",
     title: "Open Plans for Island Living: Boundaries Without Walls",
     image: imgs.journal1,
+    body: "On Lagos Island, open plans only work when light, privacy, and airflow are designed together. We look at how rooms can feel continuous without losing quiet corners for rest and work.",
   },
   {
+    id: "tactile-home",
     tag: "MATERIALS",
     date: "Oct 02",
     title: "The Tactile Home: Layering Wood, Linen, and Clay",
     image: imgs.journal2,
+    body: "Material calm is not minimal emptiness. It is the right density of texture: timber that warms the hand, linen that softens light, clay that keeps rooms grounded.",
   },
   {
+    id: "lagos-light",
     tag: "LIGHTING",
     date: "Sep 28",
     title: "Lagos Light: Sculpting Rooms with Shadow",
     image: imgs.journal3,
+    body: "Harsh midday sun and soft evening glow ask for different strategies. We sculpt openings, sheers, and fixtures so rooms stay usable and atmospheric through the day.",
   },
   {
+    id: "brief-to-build",
     tag: "PROCESS",
     date: "Aug 19",
     title: "From Brief to Build: How a Lekki Home Finds Its Calm",
     image: imgs.journal4,
+    body: "A Lekki duplex taught us again that clear diagnostics beat decorative guesswork. Site, family rhythm, and climate came before a single furniture sketch.",
   },
   {
+    id: "ceilings-quiet",
     tag: "DETAIL",
     date: "Jul 08",
     title: "Ceilings That Hold Quiet: Geometry and Glow",
     image: imgs.journal5,
+    body: "Ceilings can carry quiet. Soft geometry and concealed glow keep the room settled while still giving architecture a clear upper plane.",
   },
 ]
 
@@ -97,7 +140,7 @@ export const faqs = [
   },
   {
     q: "How do consultations and project inquiries begin?",
-    a: "Start with a short conversation about place, timeline, and how you want the home to feel. From there we shape a considered proposal.",
+    a: "Use Start a Project or the Contact inquiry form. Share place, timeline, and how you want the home to feel. We reply with next steps.",
   },
 ]
 
@@ -119,8 +162,9 @@ export const processSteps = [
   },
 ]
 
-export const residences = [
+export const projects = [
   {
+    id: "casa-tide",
     name: "Casa Tide",
     place: "Lagos Island, Nigeria",
     type: "Coastal Residence",
@@ -129,8 +173,11 @@ export const residences = [
     baths: "04",
     area: "480 m²",
     image: imgs.residenceHero,
+    gallery: [imgs.residenceHero, imgs.thumb1, imgs.thumb2, imgs.thumb3],
+    summary: "A coastal Island residence composed for light, cross-breeze, and quiet evening rooms overlooking water and green.",
   },
   {
+    id: "lekki-courtyard",
     name: "Lekki Courtyard",
     place: "Lekki Phase 1, Lagos",
     type: "Family Duplex",
@@ -139,8 +186,11 @@ export const residences = [
     baths: "05",
     area: "620 m²",
     image: imgs.residence2,
+    gallery: [imgs.residence2, imgs.homeA, imgs.services, imgs.thumb2],
+    summary: "A family duplex organized around a calm courtyard, with layered timber, stone, and shaded outdoor living.",
   },
   {
+    id: "ikoyi-pavilion",
     name: "Ikoyi Pavilion",
     place: "Ikoyi, Lagos",
     type: "Penthouse",
@@ -149,6 +199,8 @@ export const residences = [
     baths: "04",
     area: "310 m²",
     image: imgs.residence3,
+    gallery: [imgs.residence3, imgs.homeB, imgs.cta, imgs.thumb3],
+    summary: "An Ikoyi penthouse pavilion tuned for skyline views, soft dusk light, and precise material restraint.",
   },
 ]
 
@@ -157,3 +209,16 @@ export const team = [
   { name: "Tunde Adebayo", role: "Spatial Design Lead", image: imgs.team1 },
   { name: "Chinedu Eze", role: "Materials & Build", image: imgs.team3 },
 ]
+
+export function navActive(route: Route, page: NavPage) {
+  if (page === "studio") return route.name === "studio"
+  if (page === "portfolio") return route.name === "portfolio" || route.name === "project"
+  if (page === "services") return route.name === "services" || route.name === "start" || route.name === "submitted"
+  if (page === "journal") return route.name === "journal" || route.name === "article"
+  if (page === "contact") return route.name === "contact"
+  return false
+}
+
+export function lightHeaderFor(route: Route) {
+  return route.name === "home" || route.name === "studio" || route.name === "portfolio" || route.name === "project" || route.name === "journal" || route.name === "article"
+}
